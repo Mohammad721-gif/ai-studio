@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI STUDIO | Create Without Limits</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#080b14;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #202536;
+    background:#0b0f1a;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#a78bfa;
+}
+
+.logo span{
+    color:white;
+}
+
+.badge{
+    background:#211b38;
+    color:#c4b5fd;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.hero{
+    text-align:center;
+    padding:55px 20px 35px;
+}
+
+.hero h1{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    color:#a78bfa;
+}
+
+.hero p{
+    color:#a5a9b8;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+.section-title{
+    margin:20px 0;
+    font-size:19px;
+}
+
+.tools{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.tool{
+    background:#111827;
+    border:1px solid #252d40;
+    border-radius:15px;
+    padding:22px 12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.tool:hover{
+    border-color:#a78bfa;
+    transform:translateY(-3px);
+}
+
+.tool.active{
+    border:1px solid #a78bfa;
+    background:#201b35;
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.tool h3{
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.tool p{
+    font-size:11px;
+    color:#9ca3af;
+}
+
+.workspace{
+    background:#111827;
+    border:1px solid #252d40;
+    border-radius:18px;
+    padding:25px;
+    margin-top:30px;
+}
+
+.workspace h2{
+    margin-bottom:25px;
+    font-size:22px;
+}
+
+label{
+    display:block;
+    margin:20px 0 10px;
+    font-size:13px;
+    font-weight:600;
+}
+
+textarea{
+    width:100%;
+    min-height:120px;
+    background:#080d19;
+    border:1px solid #30394e;
+    border-radius:12px;
+    padding:15px;
+    color:white;
+    resize:vertical;
+    outline:none;
+    font-family:inherit;
+    font-size:14px;
+}
+
+textarea:focus,
+select:focus{
+    border-color:#a78bfa;
+}
+
+.upload{
+    border:1px dashed #59627b;
+    border-radius:12px;
+    padding:25px;
+    text-align:center;
+    color:#c4b5fd;
+    position:relative;
+    background:#0b1020;
+}
+
+.upload input{
+    display:block;
+    margin:15px auto 0;
+    max-width:100%;
+    color:white;
+}
+
+.preview{
+    display:none;
+    max-width:100%;
+    max-height:250px;
+    margin:20px auto 0;
+    border-radius:12px;
+}
+
+select{
+    width:100%;
+    padding:14px;
+    background:#080d19;
+    border:1px solid #30394e;
+    color:white;
+    border-radius:10px;
+    outline:none;
+}
+
+.generate{
+    width:100%;
+    margin-top:25px;
+    padding:16px;
+    background:linear-gradient(90deg,#7c3aed,#a78bfa);
+    border:none;
+    color:white;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.generate:disabled{
+    opacity:.6;
+    cursor:wait;
+}
+
+#result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    background:#080d19;
+    color:#c4b5fd;
+    font-size:13px;
+    line-height:1.6;
+    display:none;
+}
+
+footer{
+    text-align:center;
+    padding:35px 15px;
+    color:#777f91;
+    font-size:12px;
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    .tools{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .workspace{
+        padding:18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        AI <span>STUDIO</span>
+    </div>
+
+    <div class="badge">
+        ✨ AI CREATION PLATFORM
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <h1>Create Anything With <span>AI</span></h1>
+
+    <p>
+        Turn your imagination into stunning images,
+        videos and creative content.
+        <br>
+        Create Without Limits.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <h2 class="section-title">Choose Your AI Tool</h2>
+
+    <section class="tools">
+
+        <div class="tool active"
+        onclick="changeMode(this,'AI Image Generator')">
+
+            <div class="icon">🎨</div>
+            <h3>AI Image</h3>
+            <p>Generate Amazing Images</p>
+
+        </div>
+
+        <div class="tool"
+        onclick="changeMode(this,'AI Video Generator')">
+
+            <div class="icon">🎬</div>
+            <h3>AI Video</h3>
+            <p>Create Cinematic Videos</p>
+
+        </div>
+
+        <div class="tool"
+        onclick="changeMode(this,'Image to Video')">
+
+            <div class="icon">🖼️</div>
+            <h3>Image to Video</h3>
+            <p>Animate Your Photos</p>
+
+        </div>
+
+        <div class="tool"
+        onclick="changeMode(this,'AI Avatar')">
+
+            <div class="icon">👤</div>
+            <h3>AI Avatar</h3>
+            <p>Create AI Characters</p>
+
+        </div>
+
+        <div class="tool"
+        onclick="changeMode(this,'Lip Sync')">
+
+            <div class="icon">🎤</div>
+            <h3>Lip Sync</h3>
+            <p>Make Photos Talk</p>
+
+        </div>
+
+        <div class="tool"
+        onclick="changeMode(this,'AI Photo Editor')">
+
+            <div class="icon">✨</div>
+            <h3>Photo Editor</h3>
+            <p>AI Photo Editing</p>
+
+        </div>
+
+    </section>
+
+    <section class="workspace">
+
+        <h2 id="modeTitle">🎨 AI Image Generator</h2>
+
+        <label>Describe Your Imagination</label>
+
+        <textarea
+        id="prompt"
+        placeholder="A beautiful cinematic scene, ultra realistic, 4K..."
+        ></textarea>
+
+        <label>Upload Image (Optional)</label>
+
+        <div class="upload">
+
+            📁 Select Your Image
+
+            <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+            >
+
+            <img id="preview" class="preview">
+
+        </div>
+
+        <label>Aspect Ratio</label>
+
+        <select id="ratio">
+
+            <option value="1:1">1:1 Square</option>
+            <option value="16:9">16:9 Landscape</option>
+            <option value="9:16">9:16 Portrait</option>
+            <option value="4:3">4:3 Standard</option>
+
+        </select>
+
+        <button class="generate" id="generateBtn"
+        onclick="generateAI()">
+
+            ✨ Generate with AI
+
+        </button>
+
+        <div id="result"></div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 AI STUDIO · Create Without Limits
+
+</footer>
+
+<script>
+
+let currentMode = "AI Image Generator";
+
+function changeMode(element,mode){
+
+    document.querySelectorAll(".tool").forEach(tool=>{
+        tool.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    currentMode = mode;
+
+    document.getElementById("modeTitle").innerText =
+    "✨ " + mode;
+
+    document.getElementById("result").style.display="none";
+
+}
+
+document.getElementById("imageInput")
+.addEventListener("change",function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        const preview = document.getElementById("preview");
+
+        preview.src = URL.createObjectURL(file);
+
+        preview.style.display = "block";
+
+    }
+
+});
+
+async function generateAI(){
+
+    const prompt = document.getElementById("prompt").value.trim();
+
+    const image = document.getElementById("imageInput").files[0];
+
+    const ratio = document.getElementById("ratio").value;
+
+    const result = document.getElementById("result");
+
+    const button = document.getElementById("generateBtn");
+
+    if(!prompt){
+
+        alert("Please write your prompt first!");
+
+        return;
+
+    }
+
+    button.disabled = true;
+
+    button.innerText = "⏳ Processing...";
+
+    result.style.display = "block";
+
+    result.innerText = "Connecting to AI Studio backend...";
+
+    try{
+
+        const response = await fetch("/api/generate",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                prompt:prompt,
+
+                mode:currentMode,
+
+                ratio:ratio,
+
+                imageName:image ? image.name : null
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        result.innerText = data.message ||
+        "Backend response received.";
+
+    }
+
+    catch(error){
+
+        result.innerText =
+        "AI Engine abhi connect nahi hai. Backend deployment aur AI API connection baaki hai.";
+
+    }
+
+    finally{
+
+        button.disabled = false;
+
+        button.innerText = "✨ Generate with AI";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
