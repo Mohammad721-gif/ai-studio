@@ -26,20 +26,32 @@ app.post("/api/generate", async (req, res) => {
     try {
         const { prompt, mode, ratio } = req.body;
 
-        if (!prompt || !prompt.trim()) {
+        if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Please enter an image prompt."
             });
         }
 
-        if (mode !== "AI Image Generator") {
+        // MODE NAME FIX
+        const selectedMode = String(mode || "")
+            .toLowerCase()
+            .replace(/[\s_-]/g, "");
+
+        const allowedModes = [
+            "aiimagegenerator",
+            "texttoimage",
+            "texttoimagegenerator"
+        ];
+
+        if (!allowedModes.includes(selectedMode)) {
             return res.status(400).json({
                 success: false,
                 message: "Currently AI Image Generator is available. Other tools are coming soon."
             });
         }
 
+        // HUGGING FACE TOKEN
         const HF_TOKEN = process.env.HF_TOKEN;
 
         if (!HF_TOKEN) {
@@ -54,6 +66,7 @@ app.post("/api/generate", async (req, res) => {
 
         const client = new InferenceClient(HF_TOKEN);
 
+        // IMAGE DIMENSIONS
         const dimensions = {
             "1:1": [1024, 1024],
             "16:9": [1024, 576],
@@ -68,6 +81,7 @@ app.post("/api/generate", async (req, res) => {
         const [width, height] =
             dimensions[selectedRatio];
 
+        // GENERATE IMAGE
         const imageBlob = await client.textToImage({
             provider: "auto",
             model: "black-forest-labs/FLUX.1-schnell",
@@ -91,7 +105,7 @@ app.post("/api/generate", async (req, res) => {
             success: true,
             message: "AI Image Generated Successfully!",
             image: imageUrl,
-            mode: mode,
+            mode: "AI Image Generator",
             ratio: selectedRatio
         });
 
