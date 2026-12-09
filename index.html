@@ -1,1088 +1,633 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AI STUDIO | Create Without Limits</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Inter',sans-serif;
-    background:#080b14;
-    color:white;
-    min-height:100vh;
-}
-
-/* HEADER */
-
-header{
-    padding:20px 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-bottom:1px solid #202536;
-    background:#0b0f1a;
-}
-
-.logo{
-    font-size:25px;
-    font-weight:800;
-    letter-spacing:2px;
-    color:#a78bfa;
-}
-
-.logo span{
-    color:white;
-}
-
-.badge{
-    background:#211b38;
-    color:#c4b5fd;
-    padding:8px 14px;
-    border-radius:20px;
-    font-size:12px;
-}
-
-/* HERO */
-
-.hero{
-    text-align:center;
-    padding:55px 20px 35px;
-}
-
-.hero h1{
-    font-size:38px;
-    margin-bottom:15px;
-}
-
-.hero h1 span{
-    color:#a78bfa;
-}
-
-.hero p{
-    color:#a5a9b8;
-    line-height:1.7;
-    font-size:14px;
-}
-
-/* CONTAINER */
-
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:20px;
-}
-
-.section-title{
-    margin:20px 0;
-    font-size:19px;
-}
-
-/* TOOLS */
-
-.tools{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-}
-
-.tool{
-    background:#111827;
-    border:1px solid #252d40;
-    border-radius:15px;
-    padding:22px 12px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.tool:hover{
-    border-color:#a78bfa;
-    transform:translateY(-3px);
-}
-
-.tool.active{
-    border:1px solid #a78bfa;
-    background:#201b35;
-}
-
-.icon{
-    font-size:30px;
-    margin-bottom:12px;
-}
-
-.tool h3{
-    font-size:14px;
-    margin-bottom:7px;
-}
-
-.tool p{
-    font-size:11px;
-    color:#9ca3af;
-}
-
-/* WORKSPACE */
-
-.workspace{
-    background:#111827;
-    border:1px solid #252d40;
-    border-radius:18px;
-    padding:25px;
-    margin-top:30px;
-}
-
-.workspace h2{
-    margin-bottom:25px;
-    font-size:22px;
-}
-
-label{
-    display:block;
-    margin:20px 0 10px;
-    font-size:13px;
-    font-weight:600;
-}
-
-textarea{
-    width:100%;
-    min-height:120px;
-    background:#080d19;
-    border:1px solid #30394e;
-    border-radius:12px;
-    padding:15px;
-    color:white;
-    resize:vertical;
-    outline:none;
-    font-family:inherit;
-    font-size:14px;
-}
-
-textarea:focus,
-select:focus{
-    border-color:#a78bfa;
-}
-
-/* UPLOAD */
-
-.upload{
-    border:1px dashed #59627b;
-    border-radius:12px;
-    padding:25px;
-    text-align:center;
-    color:#c4b5fd;
-    background:#0b1020;
-}
-
-.upload input{
-    display:block;
-    margin:15px auto 0;
-    max-width:100%;
-    color:white;
-}
-
-.preview{
-    display:none;
-    max-width:100%;
-    max-height:250px;
-    margin:20px auto 0;
-    border-radius:12px;
-}
-
-/* SELECT */
-
-select{
-    width:100%;
-    padding:14px;
-    background:#080d19;
-    border:1px solid #30394e;
-    color:white;
-    border-radius:10px;
-    outline:none;
-}
-
-/* GENERATE BUTTON */
-
-.generate{
-    width:100%;
-    margin-top:25px;
-    padding:16px;
-    background:linear-gradient(90deg,#7c3aed,#a78bfa);
-    border:none;
-    color:white;
-    border-radius:12px;
-    font-size:16px;
-    font-weight:700;
-    cursor:pointer;
-}
-
-.generate:disabled{
-    opacity:.6;
-    cursor:wait;
-}
-
-/* RESULT */
-
-#result{
-    margin-top:20px;
-    padding:15px;
-    border-radius:10px;
-    background:#080d19;
-    color:#c4b5fd;
-    font-size:13px;
-    line-height:1.6;
-    display:none;
-}
-
-.result-image{
-    display:none;
-    width:100%;
-    max-width:650px;
-    margin:20px auto;
-    border-radius:15px;
-    border:1px solid #343c50;
-}
-
-.image-actions{
-    display:none;
-    text-align:center;
-}
-
-.action-btn{
-    padding:13px 20px;
-    border:0;
-    border-radius:10px;
-    background:#7c3aed;
-    color:white;
-    font-weight:700;
-    cursor:pointer;
-    margin:5px;
-}
-
-/* GALLERY */
-
-.gallery{
-    margin-top:35px;
-    background:#111827;
-    border:1px solid #252d40;
-    border-radius:18px;
-    padding:22px;
-}
-
-.gallery h2{
-    font-size:22px;
-}
-
-.gallery-description{
-    color:#9ca3af;
-    font-size:12px;
-    margin-top:8px;
-}
-
-.gallery-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-    margin-top:20px;
-}
-
-.gallery-item{
-    background:#080d19;
-    padding:10px;
-    border-radius:12px;
-    border:1px solid #30394e;
-}
-
-.gallery-item img{
-    width:100%;
-    display:block;
-    border-radius:9px;
-    cursor:pointer;
-}
-
-.gallery-date{
-    font-size:10px;
-    color:#999;
-    margin-top:8px;
-}
-
-.gallery-item button{
-    width:100%;
-    margin-top:8px;
-    padding:10px;
-    background:#29213f;
-    color:white;
-    border:1px solid #6650a0;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-.empty-gallery{
-    color:#9299aa;
-    font-size:13px;
-    padding:20px 0;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    padding:35px 15px;
-    color:#777f91;
-    font-size:12px;
-}
-
-/* MOBILE */
-
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#080b14;color:white;min-height:100vh}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202536;background:#0b0f1a}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px;color:#a78bfa}
+.logo span{color:white}
+.badge{background:#211b38;color:#c4b5fd;padding:8px 14px;border-radius:20px;font-size:12px}
+.hero{text-align:center;padding:55px 20px 35px}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#a5a9b8;line-height:1.7;font-size:14px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.section-title{margin:20px 0;font-size:19px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tool{background:#111827;border:1px solid #252d40;border-radius:15px;padding:22px 12px;cursor:pointer;transition:.3s}
+.tool:hover{border-color:#a78bfa;transform:translateY(-3px)}
+.tool.active{border:1px solid #a78bfa;background:#201b35}
+.icon{font-size:30px;margin-bottom:12px}
+.tool h3{font-size:14px;margin-bottom:7px}
+.tool p{font-size:11px;color:#9ca3af}
+.workspace,.gallery{background:#111827;border:1px solid #252d40;border-radius:18px;padding:25px;margin-top:30px}
+.workspace h2,.gallery h2{margin-bottom:20px;font-size:22px}
+label{display:block;margin:20px 0 10px;font-size:13px;font-weight:600}
+textarea{width:100%;min-height:120px;background:#080d19;border:1px solid #30394e;border-radius:12px;padding:15px;color:white;resize:vertical;outline:none;font-family:inherit;font-size:14px}
+textarea:focus,select:focus{border-color:#a78bfa}
+.upload{border:1px dashed #59627b;border-radius:12px;padding:25px;text-align:center;color:#c4b5fd;background:#0b1020}
+.upload input{display:block;margin:15px auto 0;max-width:100%;color:white}
+.preview{display:none;max-width:100%;max-height:250px;margin:20px auto 0;border-radius:12px}
+select{width:100%;padding:14px;background:#080d19;border:1px solid #30394e;color:white;border-radius:10px;outline:none}
+.generate{width:100%;margin-top:25px;padding:16px;background:linear-gradient(90deg,#7c3aed,#a78bfa);border:none;color:white;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+.generate:disabled{opacity:.6;cursor:wait}
+#result{margin-top:20px;padding:15px;border-radius:10px;background:#080d19;color:#c4b5fd;font-size:13px;line-height:1.6;display:none}
+.result-image{display:none;width:100%;max-width:650px;margin:20px auto;border-radius:15px;border:1px solid #343c50}
+.image-actions{text-align:center;display:none}
+.action-btn{padding:13px 20px;border:0;border-radius:10px;background:#7c3aed;color:white;font-weight:700;cursor:pointer;margin:5px}
+.gallery-description{color:#9ca3af;font-size:12px;margin-top:8px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.gallery-item{background:#080d19;padding:10px;border-radius:12px;border:1px solid #30394e}
+.gallery-item img{width:100%;display:block;border-radius:9px;cursor:pointer}
+.gallery-date{font-size:10px;color:#999;margin-top:8px}
+.gallery-item button{width:100%;margin-top:8px;padding:10px;background:#29213f;color:white;border:1px solid #6650a0;border-radius:8px;cursor:pointer}
+.empty-gallery{color:#9299aa;font-size:13px;padding:20px 0}
+#videoSettings{display:none;background:#0b1020;border:1px solid #30394e;border-radius:12px;padding:15px;margin-top:20px}
+#videoPreview{display:none;width:100%;max-width:650px;margin:20px auto;border-radius:12px;background:#000}
+#videoStatus{color:#c4b5fd;font-size:13px;margin-top:15px;line-height:1.6}
+footer{text-align:center;padding:35px 15px;color:#777f91;font-size:12px}
 @media(max-width:600px){
-
-    .hero h1{
-        font-size:29px;
-    }
-
-    .tools{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .workspace{
-        padding:18px;
-    }
-
-    .gallery-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .badge{
-        font-size:10px;
-        padding:7px 10px;
-    }
-
+.hero h1{font-size:29px}
+.tools{grid-template-columns:repeat(2,1fr)}
+.workspace{padding:18px}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+.badge{font-size:10px;padding:7px 10px}
 }
-
 </style>
-
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-
-    <div class="logo">
-        AI <span>STUDIO</span>
-    </div>
-
-    <div class="badge">
-        ✨ AI CREATION PLATFORM
-    </div>
-
+<div class="logo">AI <span>STUDIO</span></div>
+<div class="badge">✨ AI CREATION PLATFORM</div>
 </header>
 
-<!-- HERO -->
-
 <section class="hero">
-
-    <h1>Create Anything With <span>AI</span></h1>
-
-    <p>
-        Turn your imagination into stunning images,
-        videos and creative content.
-        <br>
-        Create Without Limits.
-    </p>
-
+<h1>Create Anything With <span>AI</span></h1>
+<p>Turn your imagination into stunning images, videos and creative content.<br>Create Without Limits.</p>
 </section>
 
 <main class="container">
 
-    <!-- TOOLS -->
+<h2 class="section-title">Choose Your AI Tool</h2>
 
-    <h2 class="section-title">Choose Your AI Tool</h2>
+<section class="tools">
 
-    <section class="tools">
+<div class="tool active" onclick="changeMode(this,'AI Image Generator')">
+<div class="icon">🎨</div><h3>AI Image</h3><p>Generate Amazing Images</p>
+</div>
 
-        <div class="tool active"
-        onclick="changeMode(this,'AI Image Generator')">
+<div class="tool" onclick="changeMode(this,'AI Video Generator')">
+<div class="icon">🎬</div><h3>AI Video</h3><p>Create Cinematic Videos</p>
+</div>
 
-            <div class="icon">🎨</div>
+<div class="tool" onclick="changeMode(this,'Image to Video')">
+<div class="icon">🖼️</div><h3>Image to Video</h3><p>Animate Your Photos</p>
+</div>
 
-            <h3>AI Image</h3>
+<div class="tool" onclick="changeMode(this,'AI Avatar')">
+<div class="icon">👤</div><h3>AI Avatar</h3><p>Create AI Characters</p>
+</div>
 
-            <p>Generate Amazing Images</p>
+<div class="tool" onclick="changeMode(this,'Lip Sync')">
+<div class="icon">🎤</div><h3>Lip Sync</h3><p>Make Photos Talk</p>
+</div>
 
-        </div>
+<div class="tool" onclick="changeMode(this,'AI Photo Editor')">
+<div class="icon">✨</div><h3>Photo Editor</h3><p>AI Photo Editing</p>
+</div>
 
-        <div class="tool"
-        onclick="changeMode(this,'AI Video Generator')">
+</section>
 
-            <div class="icon">🎬</div>
+<section class="workspace">
 
-            <h3>AI Video</h3>
+<h2 id="modeTitle">🎨 AI Image Generator</h2>
 
-            <p>Create Cinematic Videos</p>
+<label>Describe Your Imagination</label>
+<textarea id="prompt" placeholder="Describe your imagination..."></textarea>
 
-        </div>
+<label>Upload Image</label>
+<div class="upload">
+📁 Select Your Image
+<input type="file" id="imageInput" accept="image/*">
+<img id="preview" class="preview">
+</div>
 
-        <div class="tool"
-        onclick="changeMode(this,'Image to Video')">
+<div id="videoSettings">
 
-            <div class="icon">🖼️</div>
+<label>Video Quality</label>
+<select id="quality">
+<option value="720">720p HD</option>
+<option value="1080" selected>1080p Full HD</option>
+</select>
 
-            <h3>Image to Video</h3>
+<label>Video Duration</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+</select>
 
-            <p>Animate Your Photos</p>
+<label>Aspect Ratio</label>
+<select id="videoRatio">
+<option value="9:16">9:16 Portrait</option>
+<option value="16:9">16:9 Landscape</option>
+<option value="1:1">1:1 Square</option>
+</select>
 
-        </div>
+<label>Animation Style</label>
+<select id="animation">
+<option value="zoom">Cinematic Zoom In</option>
+<option value="out">Zoom Out</option>
+<option value="pan">Slow Camera Movement</option>
+</select>
 
-        <div class="tool"
-        onclick="changeMode(this,'AI Avatar')">
+<p style="font-size:11px;color:#9299aa;margin-top:12px">
+Photo animation export. This is not AI-generated motion.
+</p>
 
-            <div class="icon">👤</div>
+</div>
 
-            <h3>AI Avatar</h3>
+<div id="imageSettings">
 
-            <p>Create AI Characters</p>
+<label>Image Aspect Ratio</label>
+<select id="ratio">
+<option value="1:1">1:1 Square</option>
+<option value="16:9">16:9 Landscape</option>
+<option value="9:16">9:16 Portrait</option>
+<option value="4:3">4:3 Standard</option>
+</select>
 
-        </div>
+</div>
 
-        <div class="tool"
-        onclick="changeMode(this,'Lip Sync')">
+<button class="generate" id="generateBtn" onclick="generateAI()">
+✨ Generate with AI
+</button>
 
-            <div class="icon">🎤</div>
+<div id="result"></div>
 
-            <h3>Lip Sync</h3>
+<img id="resultImage" class="result-image" alt="AI Generated Image">
 
-            <p>Make Photos Talk</p>
+<div id="imageActions" class="image-actions">
+<button class="action-btn" onclick="downloadImage()">⬇ Download Image</button>
+</div>
 
-        </div>
+<video id="videoPreview" controls playsinline></video>
 
-        <div class="tool"
-        onclick="changeMode(this,'AI Photo Editor')">
+<div id="videoStatus"></div>
 
-            <div class="icon">✨</div>
+<div id="videoActions" class="image-actions">
+<button class="action-btn" onclick="downloadVideo()">⬇ Download Video</button>
+</div>
 
-            <h3>Photo Editor</h3>
+</section>
 
-            <p>AI Photo Editing</p>
-
-        </div>
-
-    </section>
-
-    <!-- WORKSPACE -->
-
-    <section class="workspace">
-
-        <h2 id="modeTitle">
-            🎨 AI Image Generator
-        </h2>
-
-        <label>Describe Your Imagination</label>
-
-        <textarea
-        id="prompt"
-        placeholder="A beautiful cinematic scene, ultra realistic, 4K..."
-        ></textarea>
-
-        <label>Upload Image (Optional)</label>
-
-        <div class="upload">
-
-            📁 Select Your Image
-
-            <input
-            type="file"
-            id="imageInput"
-            accept="image/*"
-            >
-
-            <img
-            id="preview"
-            class="preview"
-            >
-
-            <p style="font-size:11px;color:#9299aa;margin-top:10px;">
-                Image upload is for preview currently.
-            </p>
-
-        </div>
-
-        <label>Aspect Ratio</label>
-
-        <select id="ratio">
-
-            <option value="1:1">1:1 Square</option>
-
-            <option value="16:9">16:9 Landscape</option>
-
-            <option value="9:16">9:16 Portrait</option>
-
-            <option value="4:3">4:3 Standard</option>
-
-        </select>
-
-        <button
-        class="generate"
-        id="generateBtn"
-        onclick="generateAI()">
-
-            ✨ Generate with AI
-
-        </button>
-
-        <!-- RESULT MESSAGE -->
-
-        <div id="result"></div>
-
-        <!-- GENERATED IMAGE -->
-
-        <img
-        id="resultImage"
-        class="result-image"
-        alt="AI Generated Image"
-        >
-
-        <!-- IMAGE ACTIONS -->
-
-        <div
-        id="imageActions"
-        class="image-actions">
-
-            <button
-            class="action-btn"
-            onclick="downloadImage()">
-
-                ⬇ Download Image
-
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- MY GALLERY -->
-
-    <section class="gallery">
-
-        <h2>🖼️ My AI Gallery</h2>
-
-        <p class="gallery-description">
-            Your previously generated images
-        </p>
-
-        <div
-        id="galleryGrid"
-        class="gallery-grid">
-
-            <p class="empty-gallery">
-                Loading gallery...
-            </p>
-
-        </div>
-
-    </section>
+<section class="gallery">
+<h2>🖼️ My AI Gallery</h2>
+<p class="gallery-description">Your previously generated images</p>
+<div id="galleryGrid" class="gallery-grid">
+<p class="empty-gallery">Loading gallery...</p>
+</div>
+</section>
 
 </main>
 
-<!-- FOOTER -->
-
-<footer>
-
-    © 2026 AI STUDIO · Create Without Limits
-
-</footer>
+<footer>© 2026 AI STUDIO · Create Without Limits</footer>
 
 <script>
 
-/* SETTINGS */
+let currentMode="AI Image Generator";
+let currentImage="";
+let currentVideoURL="";
+let currentVideoBlob=null;
 
-let currentMode = "AI Image Generator";
-
-let currentImage = "";
-
-const DB_NAME = "AIStudioGallery";
-
-const STORE_NAME = "images";
-
-
-/* DATABASE */
+const DB_NAME="AIStudioGallery";
+const STORE_NAME="images";
 
 function openGalleryDB(){
+return new Promise((resolve,reject)=>{
+const request=indexedDB.open(DB_NAME,1);
 
-    return new Promise((resolve,reject)=>{
-
-        const request = indexedDB.open(DB_NAME,1);
-
-        request.onupgradeneeded = function(){
-
-            const db = request.result;
-
-            if(!db.objectStoreNames.contains(STORE_NAME)){
-
-                db.createObjectStore(STORE_NAME,{
-                    keyPath:"id",
-                    autoIncrement:true
-                });
-
-            }
-
-        };
-
-        request.onsuccess = function(){
-
-            resolve(request.result);
-
-        };
-
-        request.onerror = function(){
-
-            reject(request.error);
-
-        };
-
-    });
-
+request.onupgradeneeded=()=>{
+const db=request.result;
+if(!db.objectStoreNames.contains(STORE_NAME)){
+db.createObjectStore(STORE_NAME,{keyPath:"id",autoIncrement:true});
 }
+};
 
-
-/* SAVE IMAGE */
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
 
 async function saveToGallery(image){
+const db=await openGalleryDB();
 
-    const db = await openGalleryDB();
+return new Promise((resolve,reject)=>{
+const transaction=db.transaction(STORE_NAME,"readwrite");
 
-    return new Promise((resolve,reject)=>{
+transaction.objectStore(STORE_NAME).add({
+image:image,
+date:new Date().toLocaleString()
+});
 
-        const transaction = db.transaction(
-            STORE_NAME,
-            "readwrite"
-        );
-
-        transaction.objectStore(STORE_NAME).add({
-
-            image:image,
-
-            date:new Date().toLocaleString()
-
-        });
-
-        transaction.oncomplete = function(){
-
-            db.close();
-
-            resolve();
-
-        };
-
-        transaction.onerror = function(){
-
-            db.close();
-
-            reject(transaction.error);
-
-        };
-
-    });
-
+transaction.oncomplete=()=>{db.close();resolve()};
+transaction.onerror=()=>{db.close();reject(transaction.error)};
+});
 }
-
-
-/* LOAD GALLERY */
 
 async function loadGallery(){
+const grid=document.getElementById("galleryGrid");
 
-    const grid = document.getElementById("galleryGrid");
+try{
+const db=await openGalleryDB();
+const transaction=db.transaction(STORE_NAME,"readonly");
+const request=transaction.objectStore(STORE_NAME).getAll();
 
-    try{
+request.onsuccess=()=>{
+grid.innerHTML="";
+const images=request.result.reverse();
 
-        const db = await openGalleryDB();
-
-        const transaction = db.transaction(
-            STORE_NAME,
-            "readonly"
-        );
-
-        const request = transaction.objectStore(
-            STORE_NAME
-        ).getAll();
-
-        request.onsuccess = function(){
-
-            grid.innerHTML = "";
-
-            const images = request.result.reverse();
-
-            if(images.length === 0){
-
-                grid.innerHTML = `
-                    <p class="empty-gallery">
-                        No images generated yet.
-                    </p>
-                `;
-
-                db.close();
-
-                return;
-
-            }
-
-            images.forEach(item=>{
-
-                const card = document.createElement("div");
-
-                card.className = "gallery-item";
-
-                const img = document.createElement("img");
-
-                img.src = item.image;
-
-                img.alt = "Generated AI Image";
-
-                img.onclick = function(){
-
-                    currentImage = item.image;
-
-                    const resultImage =
-                    document.getElementById("resultImage");
-
-                    resultImage.src = item.image;
-
-                    resultImage.style.display = "block";
-
-                    document.getElementById(
-                        "imageActions"
-                    ).style.display = "block";
-
-                    document.getElementById(
-                        "result"
-                    ).innerText = "Gallery image opened.";
-
-                    document.getElementById(
-                        "result"
-                    ).style.display = "block";
-
-                    window.scrollTo({
-                        top:document.querySelector(
-                            ".workspace"
-                        ).offsetTop,
-                        behavior:"smooth"
-                    });
-
-                };
-
-                const date = document.createElement("p");
-
-                date.className = "gallery-date";
-
-                date.textContent = item.date;
-
-                const button = document.createElement("button");
-
-                button.textContent = "⬇ Download";
-
-                button.onclick = function(){
-
-                    downloadImage(item.image);
-
-                };
-
-                card.appendChild(img);
-
-                card.appendChild(date);
-
-                card.appendChild(button);
-
-                grid.appendChild(card);
-
-            });
-
-            db.close();
-
-        };
-
-        request.onerror = function(){
-
-            db.close();
-
-            throw request.error;
-
-        };
-
-    }
-
-    catch(error){
-
-        console.error("Gallery Error:",error);
-
-        grid.innerHTML = `
-            <p class="empty-gallery">
-                Gallery could not be loaded.
-            </p>
-        `;
-
-    }
-
+if(images.length===0){
+grid.innerHTML='<p class="empty-gallery">No images generated yet.</p>';
+db.close();
+return;
 }
 
+images.forEach(item=>{
+const card=document.createElement("div");
+card.className="gallery-item";
 
-/* MODE CHANGE */
+const img=document.createElement("img");
+img.src=item.image;
+img.onclick=()=>{
+currentImage=item.image;
+document.getElementById("resultImage").src=item.image;
+document.getElementById("resultImage").style.display="block";
+document.getElementById("imageActions").style.display="block";
+};
+
+const date=document.createElement("p");
+date.className="gallery-date";
+date.textContent=item.date;
+
+const button=document.createElement("button");
+button.textContent="⬇ Download";
+button.onclick=()=>downloadImage(item.image);
+
+card.append(img,date,button);
+grid.appendChild(card);
+});
+
+db.close();
+};
+
+request.onerror=()=>db.close();
+
+}catch(error){
+grid.innerHTML='<p class="empty-gallery">Gallery could not be loaded.</p>';
+}
+}
 
 function changeMode(element,mode){
 
-    document.querySelectorAll(".tool").forEach(tool=>{
+document.querySelectorAll(".tool").forEach(tool=>tool.classList.remove("active"));
+element.classList.add("active");
 
-        tool.classList.remove("active");
+currentMode=mode;
 
-    });
+document.getElementById("modeTitle").innerText="✨ "+mode;
 
-    element.classList.add("active");
+document.getElementById("result").style.display="none";
+document.getElementById("resultImage").style.display="none";
+document.getElementById("imageActions").style.display="none";
+document.getElementById("videoPreview").style.display="none";
+document.getElementById("videoActions").style.display="none";
+document.getElementById("videoStatus").innerText="";
 
-    currentMode = mode;
+const videoMode=mode==="Image to Video";
 
-    document.getElementById("modeTitle").innerText =
-    "✨ " + mode;
+document.getElementById("videoSettings").style.display=videoMode?"block":"none";
+document.getElementById("imageSettings").style.display=videoMode?"none":"block";
 
-    document.getElementById("result").style.display =
-    "none";
-
-    document.getElementById("resultImage").style.display =
-    "none";
-
-    document.getElementById("imageActions").style.display =
-    "none";
-
+document.getElementById("generateBtn").innerText=
+videoMode?"🎬 Create Video":"✨ Generate with AI";
 }
 
+document.getElementById("imageInput").addEventListener("change",function(){
 
-/* IMAGE PREVIEW */
+const file=this.files[0];
 
-document.getElementById("imageInput")
-.addEventListener("change",function(){
-
-    const file = this.files[0];
-
-    if(file){
-
-        const preview =
-        document.getElementById("preview");
-
-        preview.src = URL.createObjectURL(file);
-
-        preview.style.display = "block";
-
-    }
+if(file){
+const preview=document.getElementById("preview");
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+}
 
 });
 
+function downloadImage(image=currentImage){
 
-/* DOWNLOAD IMAGE */
+if(!image){alert("No image available!");return;}
 
-function downloadImage(image = currentImage){
-
-    if(!image){
-
-        alert("No image available!");
-
-        return;
-
-    }
-
-    const link = document.createElement("a");
-
-    link.href = image;
-
-    link.download =
-    "AI-STUDIO-" + Date.now() + ".jpg";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
+const link=document.createElement("a");
+link.href=image;
+link.download="AI-STUDIO-"+Date.now()+".jpg";
+link.click();
 
 }
-
-
-/* GENERATE AI IMAGE */
 
 async function generateAI(){
 
-    const prompt =
-    document.getElementById("prompt").value.trim();
-
-    const ratio =
-    document.getElementById("ratio").value;
-
-    const result =
-    document.getElementById("result");
-
-    const button =
-    document.getElementById("generateBtn");
-
-    const resultImage =
-    document.getElementById("resultImage");
-
-    const actions =
-    document.getElementById("imageActions");
-
-
-    if(!prompt){
-
-        alert("Please write your prompt first!");
-
-        return;
-
-    }
-
-
-    if(currentMode !== "AI Image Generator"){
-
-        alert("This AI tool is coming soon!");
-
-        return;
-
-    }
-
-
-    button.disabled = true;
-
-    button.innerText = "⏳ Creating Image...";
-
-    result.style.display = "block";
-
-    result.innerText =
-    "Connecting to Cloudflare AI...";
-
-    resultImage.style.display = "none";
-
-    actions.style.display = "none";
-
-    currentImage = "";
-
-
-    try{
-
-        const response = await fetch("/api/generate",{
-
-            method:"POST",
-
-            headers:{
-
-                "Content-Type":"application/json"
-
-            },
-
-            body:JSON.stringify({
-
-                prompt:prompt,
-
-                mode:currentMode,
-
-                ratio:ratio
-
-            })
-
-        });
-
-
-        const data = await response.json();
-
-
-        if(!response.ok || !data.success){
-
-            throw new Error(
-                data.message || "Image generation failed."
-            );
-
-        }
-
-
-        if(!data.image){
-
-            throw new Error(
-                "Generated image was not received."
-            );
-
-        }
-
-
-        currentImage = data.image;
-
-        resultImage.src = data.image;
-
-        resultImage.style.display = "block";
-
-        actions.style.display = "block";
-
-
-        result.innerText =
-        "✅ AI Image Generated Successfully!";
-
-
-        /* SAVE TO GALLERY */
-
-        try{
-
-            await saveToGallery(data.image);
-
-            await loadGallery();
-
-        }
-
-        catch(galleryError){
-
-            console.error(
-                "Gallery Save Error:",
-                galleryError
-            );
-
-            result.innerText +=
-            " Gallery save failed.";
-
-        }
-
-
-    }
-
-    catch(error){
-
-        console.error("Generation Error:",error);
-
-        result.innerText =
-        "❌ " + error.message;
-
-    }
-
-
-    finally{
-
-        button.disabled = false;
-
-        button.innerText =
-        "✨ Generate with AI";
-
-    }
+if(currentMode==="Image to Video"){
+createPhotoVideo();
+return;
+}
+
+if(currentMode!=="AI Image Generator"){
+alert("This AI tool is coming soon!");
+return;
+}
+
+const prompt=document.getElementById("prompt").value.trim();
+const ratio=document.getElementById("ratio").value;
+const result=document.getElementById("result");
+const button=document.getElementById("generateBtn");
+const resultImage=document.getElementById("resultImage");
+
+if(!prompt){
+alert("Please write your prompt first!");
+return;
+}
+
+button.disabled=true;
+button.innerText="⏳ Creating Image...";
+result.style.display="block";
+result.innerText="Connecting to Cloudflare AI...";
+resultImage.style.display="none";
+document.getElementById("imageActions").style.display="none";
+
+try{
+
+const response=await fetch("/api/generate",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+prompt:prompt,
+mode:currentMode,
+ratio:ratio
+})
+});
+
+const data=await response.json();
+
+if(!response.ok||!data.success){
+throw new Error(data.message||"Image generation failed.");
+}
+
+if(!data.image){
+throw new Error("Generated image was not received.");
+}
+
+currentImage=data.image;
+resultImage.src=data.image;
+resultImage.style.display="block";
+document.getElementById("imageActions").style.display="block";
+
+result.innerText="✅ AI Image Generated Successfully!";
+
+try{
+await saveToGallery(data.image);
+await loadGallery();
+}catch(error){
+result.innerText+=" Gallery save failed.";
+}
+
+}catch(error){
+result.innerText="❌ "+error.message;
+}
+
+finally{
+button.disabled=false;
+button.innerText="✨ Generate with AI";
+}
 
 }
 
+/* PHOTO TO VIDEO MAKER */
 
-/* INITIALIZE */
+async function createPhotoVideo(){
+
+const file=document.getElementById("imageInput").files[0];
+
+if(!file){
+alert("Please upload a photo first!");
+return;
+}
+
+if(!window.MediaRecorder){
+alert("Video recording is not supported in this browser.");
+return;
+}
+
+const status=document.getElementById("videoStatus");
+const button=document.getElementById("generateBtn");
+const video=document.getElementById("videoPreview");
+const actions=document.getElementById("videoActions");
+
+button.disabled=true;
+button.innerText="⏳ Creating Video...";
+status.innerText="Preparing your photo...";
+
+video.style.display="none";
+actions.style.display="none";
+
+try{
+
+const quality=Number(document.getElementById("quality").value);
+const duration=Number(document.getElementById("duration").value);
+const ratio=document.getElementById("videoRatio").value;
+const animation=document.getElementById("animation").value;
+
+let width,height;
+
+if(ratio==="9:16"){
+width=quality===1080?1080:720;
+height=quality===1080?1920:1280;
+}else if(ratio==="16:9"){
+width=quality===1080?1920:1280;
+height=quality===1080?1080:720;
+}else{
+width=quality;
+height=quality;
+}
+
+const canvas=document.createElement("canvas");
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext("2d");
+
+const image=new Image();
+
+image.src=URL.createObjectURL(file);
+
+await new Promise((resolve,reject)=>{
+image.onload=resolve;
+image.onerror=reject;
+});
+
+const stream=canvas.captureStream(30);
+
+let mimeType="";
+
+if(MediaRecorder.isTypeSupported("video/mp4")){
+mimeType="video/mp4";
+}else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9")){
+mimeType="video/webm;codecs=vp9";
+}else{
+mimeType="video/webm";
+}
+
+const recorder=new MediaRecorder(stream,{
+mimeType: mimeType,
+videoBitsPerSecond:quality===1080?8000000:4500000
+});
+
+const chunks=[];
+
+recorder.ondataavailable=e=>{
+if(e.data.size>0)chunks.push(e.data);
+};
+
+const finished=new Promise((resolve,reject)=>{
+recorder.onstop=()=>resolve();
+recorder.onerror=()=>reject(new Error("Video recording failed."));
+});
+
+recorder.start();
+
+status.innerText="🎬 Recording your video...";
+
+const start=performance.now();
+const totalTime=duration*1000;
+
+function drawFrame(now){
+
+const progress=Math.min((now-start)/totalTime,1);
+
+ctx.fillStyle="#000";
+ctx.fillRect(0,0,width,height);
+
+let zoom=1;
+
+if(animation==="zoom"){
+zoom=1+(progress*0.22);
+}else if(animation==="out"){
+zoom=1.22-(progress*0.22);
+}else{
+zoom=1.12;
+}
+
+const imageRatio=image.width/image.height;
+const canvasRatio=width/height;
+
+let drawWidth,drawHeight;
+
+if(imageRatio>canvasRatio){
+drawHeight=height*zoom;
+drawWidth=drawHeight*imageRatio;
+}else{
+drawWidth=width*zoom;
+drawHeight=drawWidth/imageRatio;
+}
+
+let x=(width-drawWidth)/2;
+let y=(height-drawHeight)/2;
+
+if(animation==="pan"){
+x-=(progress-0.5)*width*0.08;
+y-=(progress-0.5)*height*0.04;
+}
+
+ctx.drawImage(image,x,y,drawWidth,drawHeight);
+
+if(progress<1){
+requestAnimationFrame(drawFrame);
+}else{
+setTimeout(()=>{
+recorder.stop();
+},200);
+}
+
+}
+
+requestAnimationFrame(drawFrame);
+
+await finished;
+
+stream.getTracks().forEach(track=>track.stop());
+
+const finalType=mimeType.startsWith("video/mp4")?"video/mp4":"video/webm";
+
+currentVideoBlob=new Blob(chunks,{type:finalType});
+
+currentVideoURL=URL.createObjectURL(currentVideoBlob);
+
+video.src=currentVideoURL;
+video.style.display="block";
+
+actions.style.display="block";
+
+const format=finalType==="video/mp4"?"MP4":"WebM";
+
+status.innerText=
+"✅ Video created successfully! "+
+quality+"p HD · 30 FPS · "+duration+" seconds · "+format;
+
+URL.revokeObjectURL(image.src);
+
+}catch(error){
+
+console.error(error);
+status.innerText="❌ "+error.message;
+
+}finally{
+
+button.disabled=false;
+button.innerText="🎬 Create Video";
+
+}
+
+}
+
+function downloadVideo(){
+
+if(!currentVideoBlob||!currentVideoURL){
+alert("Please create a video first!");
+return;
+}
+
+const extension=currentVideoBlob.type.includes("mp4")?"mp4":"webm";
+
+const link=document.createElement("a");
+link.href=currentVideoURL;
+link.download="AI-STUDIO-VIDEO-"+Date.now()+"."+extension;
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+}
 
 loadGallery();
 
 </script>
 
 </body>
-
 </html>
