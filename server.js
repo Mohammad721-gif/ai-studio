@@ -17,7 +17,8 @@ app.get("/", (req, res) => {
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
-        message: "AI STUDIO Backend is Running!"
+        message: "AI STUDIO Backend is Running!",
+        provider: "Cloudflare Workers AI"
     });
 });
 
@@ -33,7 +34,7 @@ app.post("/api/generate", async (req, res) => {
             });
         }
 
-        // MODE NAME FIX
+        // MODE CHECK
         const selectedMode = String(mode || "")
             .toLowerCase()
             .replace(/[\s_-]/g, "");
@@ -51,62 +52,75 @@ app.post("/api/generate", async (req, res) => {
             });
         }
 
-        // HUGGING FACE TOKEN
-        const HF_TOKEN = process.env.HF_TOKEN;
+        // CLOUDFLARE CREDENTIALS
+        const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID;
+        const CF_API_TOKEN = process.env.CF_API_TOKEN;
 
-        if (!HF_TOKEN) {
+        if (!CF_ACCOUNT_ID || !CF_API_TOKEN) {
             return res.status(500).json({
                 success: false,
-                message: "Hugging Face token is missing in Render."
+                message: "Cloudflare credentials are missing in Render."
             });
         }
 
-        const { InferenceClient } =
-            await import("@huggingface/inference");
+        // CLOUDFLARE MODEL
+        const MODEL = "@cf/black-forest-labs/flux-1-schnell";
 
-        const client = new InferenceClient(HF_TOKEN);
-
-        // IMAGE DIMENSIONS
-        const dimensions = {
-            "1:1": [1024, 1024],
-            "16:9": [1024, 576],
-            "9:16": [576, 1024],
-            "4:3": [1024, 768]
-        };
-
-        const selectedRatio = dimensions[ratio]
-            ? ratio
-            : "1:1";
-
-        const [width, height] =
-            dimensions[selectedRatio];
+        const API_URL =
+            `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${MODEL}`;
 
         // GENERATE IMAGE
-        const imageBlob = await client.textToImage({
-            provider: "auto",
-            model: "black-forest-labs/FLUX.1-schnell",
-            inputs: prompt.trim(),
-            parameters: {
-                width: width,
-                height: height,
-                num_inference_steps: 5
-            }
+        const response = await fetch(API_URL, {
+            method: "POST",
+
+            headers: {
+                "Authorization": `Bearer ${CF_API_TOKEN}`,
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                prompt: prompt.trim(),
+                steps: 4
+            }),
+
+            signal: AbortSignal.timeout(120000)
         });
 
-        const buffer = Buffer.from(
-            await imageBlob.arrayBuffer()
-        );
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            console.error("Cloudflare Error:", data);
+
+            const errorMessage =
+                data.errors?.map(e => e.message).join(", ") ||
+                "Cloudflare image generation failed.";
+
+            return res.status(response.status || 500).json({
+                success: false,
+                message: errorMessage
+            });
+        }
+
+        // GET GENERATED IMAGE
+        const imageBase64 = data.result?.image;
+
+        if (!imageBase64) {
+            return res.status(500).json({
+                success: false,
+                message: "Cloudflare did not return an image."
+            });
+        }
 
         const imageUrl =
-            "data:image/png;base64," +
-            buffer.toString("base64");
+            "data:image/jpeg;base64," + imageBase64;
 
         return res.json({
             success: true,
             message: "AI Image Generated Successfully!",
             image: imageUrl,
             mode: "AI Image Generator",
-            ratio: selectedRatio
+            ratio: ratio || "1:1",
+            provider: "Cloudflare Workers AI"
         });
 
     } catch (error) {
@@ -114,8 +128,9 @@ app.post("/api/generate", async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: error.message ||
-                "Image generation failed. Please try again."
+            message: error.name === "TimeoutError"
+                ? "Image generation timed out. Please try again."
+                : error.message || "Image generation failed."
         });
     }
 });
@@ -134,7 +149,7 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, "0.0.0.0", () => {
     console.log("================================");
     console.log("AI STUDIO SERVER RUNNING");
-    console.log("Hugging Face Integration Ready");
+    console.log("Cloudflare Workers AI Ready");
     console.log("Port: " + PORT);
     console.log("================================");
 });
