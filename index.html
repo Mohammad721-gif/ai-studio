@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -22,6 +24,8 @@ body{
     color:white;
     min-height:100vh;
 }
+
+/* HEADER */
 
 header{
     padding:20px 7%;
@@ -51,6 +55,8 @@ header{
     font-size:12px;
 }
 
+/* HERO */
+
 .hero{
     text-align:center;
     padding:55px 20px 35px;
@@ -71,6 +77,8 @@ header{
     font-size:14px;
 }
 
+/* CONTAINER */
+
 .container{
     max-width:1100px;
     margin:auto;
@@ -81,6 +89,8 @@ header{
     margin:20px 0;
     font-size:19px;
 }
+
+/* TOOLS */
 
 .tools{
     display:grid;
@@ -122,6 +132,8 @@ header{
     color:#9ca3af;
 }
 
+/* WORKSPACE */
+
 .workspace{
     background:#111827;
     border:1px solid #252d40;
@@ -161,13 +173,14 @@ select:focus{
     border-color:#a78bfa;
 }
 
+/* UPLOAD */
+
 .upload{
     border:1px dashed #59627b;
     border-radius:12px;
     padding:25px;
     text-align:center;
     color:#c4b5fd;
-    position:relative;
     background:#0b1020;
 }
 
@@ -186,6 +199,8 @@ select:focus{
     border-radius:12px;
 }
 
+/* SELECT */
+
 select{
     width:100%;
     padding:14px;
@@ -195,6 +210,8 @@ select{
     border-radius:10px;
     outline:none;
 }
+
+/* GENERATE BUTTON */
 
 .generate{
     width:100%;
@@ -214,6 +231,8 @@ select{
     cursor:wait;
 }
 
+/* RESULT */
+
 #result{
     margin-top:20px;
     padding:15px;
@@ -225,12 +244,105 @@ select{
     display:none;
 }
 
+.result-image{
+    display:none;
+    width:100%;
+    max-width:650px;
+    margin:20px auto;
+    border-radius:15px;
+    border:1px solid #343c50;
+}
+
+.image-actions{
+    display:none;
+    text-align:center;
+}
+
+.action-btn{
+    padding:13px 20px;
+    border:0;
+    border-radius:10px;
+    background:#7c3aed;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    margin:5px;
+}
+
+/* GALLERY */
+
+.gallery{
+    margin-top:35px;
+    background:#111827;
+    border:1px solid #252d40;
+    border-radius:18px;
+    padding:22px;
+}
+
+.gallery h2{
+    font-size:22px;
+}
+
+.gallery-description{
+    color:#9ca3af;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.gallery-item{
+    background:#080d19;
+    padding:10px;
+    border-radius:12px;
+    border:1px solid #30394e;
+}
+
+.gallery-item img{
+    width:100%;
+    display:block;
+    border-radius:9px;
+    cursor:pointer;
+}
+
+.gallery-date{
+    font-size:10px;
+    color:#999;
+    margin-top:8px;
+}
+
+.gallery-item button{
+    width:100%;
+    margin-top:8px;
+    padding:10px;
+    background:#29213f;
+    color:white;
+    border:1px solid #6650a0;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.empty-gallery{
+    color:#9299aa;
+    font-size:13px;
+    padding:20px 0;
+}
+
+/* FOOTER */
+
 footer{
     text-align:center;
     padding:35px 15px;
     color:#777f91;
     font-size:12px;
 }
+
+/* MOBILE */
 
 @media(max-width:600px){
 
@@ -246,12 +358,24 @@ footer{
         padding:18px;
     }
 
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .badge{
+        font-size:10px;
+        padding:7px 10px;
+    }
+
 }
 
 </style>
+
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
 
@@ -264,6 +388,8 @@ footer{
     </div>
 
 </header>
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -280,6 +406,8 @@ footer{
 
 <main class="container">
 
+    <!-- TOOLS -->
+
     <h2 class="section-title">Choose Your AI Tool</h2>
 
     <section class="tools">
@@ -288,7 +416,9 @@ footer{
         onclick="changeMode(this,'AI Image Generator')">
 
             <div class="icon">🎨</div>
+
             <h3>AI Image</h3>
+
             <p>Generate Amazing Images</p>
 
         </div>
@@ -297,7 +427,9 @@ footer{
         onclick="changeMode(this,'AI Video Generator')">
 
             <div class="icon">🎬</div>
+
             <h3>AI Video</h3>
+
             <p>Create Cinematic Videos</p>
 
         </div>
@@ -306,7 +438,9 @@ footer{
         onclick="changeMode(this,'Image to Video')">
 
             <div class="icon">🖼️</div>
+
             <h3>Image to Video</h3>
+
             <p>Animate Your Photos</p>
 
         </div>
@@ -315,7 +449,9 @@ footer{
         onclick="changeMode(this,'AI Avatar')">
 
             <div class="icon">👤</div>
+
             <h3>AI Avatar</h3>
+
             <p>Create AI Characters</p>
 
         </div>
@@ -324,7 +460,9 @@ footer{
         onclick="changeMode(this,'Lip Sync')">
 
             <div class="icon">🎤</div>
+
             <h3>Lip Sync</h3>
+
             <p>Make Photos Talk</p>
 
         </div>
@@ -333,16 +471,22 @@ footer{
         onclick="changeMode(this,'AI Photo Editor')">
 
             <div class="icon">✨</div>
+
             <h3>Photo Editor</h3>
+
             <p>AI Photo Editing</p>
 
         </div>
 
     </section>
 
+    <!-- WORKSPACE -->
+
     <section class="workspace">
 
-        <h2 id="modeTitle">🎨 AI Image Generator</h2>
+        <h2 id="modeTitle">
+            🎨 AI Image Generator
+        </h2>
 
         <label>Describe Your Imagination</label>
 
@@ -363,7 +507,14 @@ footer{
             accept="image/*"
             >
 
-            <img id="preview" class="preview">
+            <img
+            id="preview"
+            class="preview"
+            >
+
+            <p style="font-size:11px;color:#9299aa;margin-top:10px;">
+                Image upload is for preview currently.
+            </p>
 
         </div>
 
@@ -372,24 +523,79 @@ footer{
         <select id="ratio">
 
             <option value="1:1">1:1 Square</option>
+
             <option value="16:9">16:9 Landscape</option>
+
             <option value="9:16">9:16 Portrait</option>
+
             <option value="4:3">4:3 Standard</option>
 
         </select>
 
-        <button class="generate" id="generateBtn"
+        <button
+        class="generate"
+        id="generateBtn"
         onclick="generateAI()">
 
             ✨ Generate with AI
 
         </button>
 
+        <!-- RESULT MESSAGE -->
+
         <div id="result"></div>
+
+        <!-- GENERATED IMAGE -->
+
+        <img
+        id="resultImage"
+        class="result-image"
+        alt="AI Generated Image"
+        >
+
+        <!-- IMAGE ACTIONS -->
+
+        <div
+        id="imageActions"
+        class="image-actions">
+
+            <button
+            class="action-btn"
+            onclick="downloadImage()">
+
+                ⬇ Download Image
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MY GALLERY -->
+
+    <section class="gallery">
+
+        <h2>🖼️ My AI Gallery</h2>
+
+        <p class="gallery-description">
+            Your previously generated images
+        </p>
+
+        <div
+        id="galleryGrid"
+        class="gallery-grid">
+
+            <p class="empty-gallery">
+                Loading gallery...
+            </p>
+
+        </div>
 
     </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
 
@@ -399,12 +605,245 @@ footer{
 
 <script>
 
+/* SETTINGS */
+
 let currentMode = "AI Image Generator";
+
+let currentImage = "";
+
+const DB_NAME = "AIStudioGallery";
+
+const STORE_NAME = "images";
+
+
+/* DATABASE */
+
+function openGalleryDB(){
+
+    return new Promise((resolve,reject)=>{
+
+        const request = indexedDB.open(DB_NAME,1);
+
+        request.onupgradeneeded = function(){
+
+            const db = request.result;
+
+            if(!db.objectStoreNames.contains(STORE_NAME)){
+
+                db.createObjectStore(STORE_NAME,{
+                    keyPath:"id",
+                    autoIncrement:true
+                });
+
+            }
+
+        };
+
+        request.onsuccess = function(){
+
+            resolve(request.result);
+
+        };
+
+        request.onerror = function(){
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+
+
+/* SAVE IMAGE */
+
+async function saveToGallery(image){
+
+    const db = await openGalleryDB();
+
+    return new Promise((resolve,reject)=>{
+
+        const transaction = db.transaction(
+            STORE_NAME,
+            "readwrite"
+        );
+
+        transaction.objectStore(STORE_NAME).add({
+
+            image:image,
+
+            date:new Date().toLocaleString()
+
+        });
+
+        transaction.oncomplete = function(){
+
+            db.close();
+
+            resolve();
+
+        };
+
+        transaction.onerror = function(){
+
+            db.close();
+
+            reject(transaction.error);
+
+        };
+
+    });
+
+}
+
+
+/* LOAD GALLERY */
+
+async function loadGallery(){
+
+    const grid = document.getElementById("galleryGrid");
+
+    try{
+
+        const db = await openGalleryDB();
+
+        const transaction = db.transaction(
+            STORE_NAME,
+            "readonly"
+        );
+
+        const request = transaction.objectStore(
+            STORE_NAME
+        ).getAll();
+
+        request.onsuccess = function(){
+
+            grid.innerHTML = "";
+
+            const images = request.result.reverse();
+
+            if(images.length === 0){
+
+                grid.innerHTML = `
+                    <p class="empty-gallery">
+                        No images generated yet.
+                    </p>
+                `;
+
+                db.close();
+
+                return;
+
+            }
+
+            images.forEach(item=>{
+
+                const card = document.createElement("div");
+
+                card.className = "gallery-item";
+
+                const img = document.createElement("img");
+
+                img.src = item.image;
+
+                img.alt = "Generated AI Image";
+
+                img.onclick = function(){
+
+                    currentImage = item.image;
+
+                    const resultImage =
+                    document.getElementById("resultImage");
+
+                    resultImage.src = item.image;
+
+                    resultImage.style.display = "block";
+
+                    document.getElementById(
+                        "imageActions"
+                    ).style.display = "block";
+
+                    document.getElementById(
+                        "result"
+                    ).innerText = "Gallery image opened.";
+
+                    document.getElementById(
+                        "result"
+                    ).style.display = "block";
+
+                    window.scrollTo({
+                        top:document.querySelector(
+                            ".workspace"
+                        ).offsetTop,
+                        behavior:"smooth"
+                    });
+
+                };
+
+                const date = document.createElement("p");
+
+                date.className = "gallery-date";
+
+                date.textContent = item.date;
+
+                const button = document.createElement("button");
+
+                button.textContent = "⬇ Download";
+
+                button.onclick = function(){
+
+                    downloadImage(item.image);
+
+                };
+
+                card.appendChild(img);
+
+                card.appendChild(date);
+
+                card.appendChild(button);
+
+                grid.appendChild(card);
+
+            });
+
+            db.close();
+
+        };
+
+        request.onerror = function(){
+
+            db.close();
+
+            throw request.error;
+
+        };
+
+    }
+
+    catch(error){
+
+        console.error("Gallery Error:",error);
+
+        grid.innerHTML = `
+            <p class="empty-gallery">
+                Gallery could not be loaded.
+            </p>
+        `;
+
+    }
+
+}
+
+
+/* MODE CHANGE */
 
 function changeMode(element,mode){
 
     document.querySelectorAll(".tool").forEach(tool=>{
+
         tool.classList.remove("active");
+
     });
 
     element.classList.add("active");
@@ -414,9 +853,19 @@ function changeMode(element,mode){
     document.getElementById("modeTitle").innerText =
     "✨ " + mode;
 
-    document.getElementById("result").style.display="none";
+    document.getElementById("result").style.display =
+    "none";
+
+    document.getElementById("resultImage").style.display =
+    "none";
+
+    document.getElementById("imageActions").style.display =
+    "none";
 
 }
+
+
+/* IMAGE PREVIEW */
 
 document.getElementById("imageInput")
 .addEventListener("change",function(){
@@ -425,7 +874,8 @@ document.getElementById("imageInput")
 
     if(file){
 
-        const preview = document.getElementById("preview");
+        const preview =
+        document.getElementById("preview");
 
         preview.src = URL.createObjectURL(file);
 
@@ -435,17 +885,57 @@ document.getElementById("imageInput")
 
 });
 
+
+/* DOWNLOAD IMAGE */
+
+function downloadImage(image = currentImage){
+
+    if(!image){
+
+        alert("No image available!");
+
+        return;
+
+    }
+
+    const link = document.createElement("a");
+
+    link.href = image;
+
+    link.download =
+    "AI-STUDIO-" + Date.now() + ".jpg";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+}
+
+
+/* GENERATE AI IMAGE */
+
 async function generateAI(){
 
-    const prompt = document.getElementById("prompt").value.trim();
+    const prompt =
+    document.getElementById("prompt").value.trim();
 
-    const image = document.getElementById("imageInput").files[0];
+    const ratio =
+    document.getElementById("ratio").value;
 
-    const ratio = document.getElementById("ratio").value;
+    const result =
+    document.getElementById("result");
 
-    const result = document.getElementById("result");
+    const button =
+    document.getElementById("generateBtn");
 
-    const button = document.getElementById("generateBtn");
+    const resultImage =
+    document.getElementById("resultImage");
+
+    const actions =
+    document.getElementById("imageActions");
+
 
     if(!prompt){
 
@@ -455,13 +945,31 @@ async function generateAI(){
 
     }
 
+
+    if(currentMode !== "AI Image Generator"){
+
+        alert("This AI tool is coming soon!");
+
+        return;
+
+    }
+
+
     button.disabled = true;
 
-    button.innerText = "⏳ Processing...";
+    button.innerText = "⏳ Creating Image...";
 
     result.style.display = "block";
 
-    result.innerText = "Connecting to AI Studio backend...";
+    result.innerText =
+    "Connecting to Cloudflare AI...";
+
+    resultImage.style.display = "none";
+
+    actions.style.display = "none";
+
+    currentImage = "";
+
 
     try{
 
@@ -470,7 +978,9 @@ async function generateAI(){
             method:"POST",
 
             headers:{
+
                 "Content-Type":"application/json"
+
             },
 
             body:JSON.stringify({
@@ -479,39 +989,100 @@ async function generateAI(){
 
                 mode:currentMode,
 
-                ratio:ratio,
-
-                imageName:image ? image.name : null
+                ratio:ratio
 
             })
 
         });
 
+
         const data = await response.json();
 
-        result.innerText = data.message ||
-        "Backend response received.";
+
+        if(!response.ok || !data.success){
+
+            throw new Error(
+                data.message || "Image generation failed."
+            );
+
+        }
+
+
+        if(!data.image){
+
+            throw new Error(
+                "Generated image was not received."
+            );
+
+        }
+
+
+        currentImage = data.image;
+
+        resultImage.src = data.image;
+
+        resultImage.style.display = "block";
+
+        actions.style.display = "block";
+
+
+        result.innerText =
+        "✅ AI Image Generated Successfully!";
+
+
+        /* SAVE TO GALLERY */
+
+        try{
+
+            await saveToGallery(data.image);
+
+            await loadGallery();
+
+        }
+
+        catch(galleryError){
+
+            console.error(
+                "Gallery Save Error:",
+                galleryError
+            );
+
+            result.innerText +=
+            " Gallery save failed.";
+
+        }
+
 
     }
 
     catch(error){
 
+        console.error("Generation Error:",error);
+
         result.innerText =
-        "AI Engine abhi connect nahi hai. Backend deployment aur AI API connection baaki hai.";
+        "❌ " + error.message;
 
     }
+
 
     finally{
 
         button.disabled = false;
 
-        button.innerText = "✨ Generate with AI";
+        button.innerText =
+        "✨ Generate with AI";
 
     }
 
 }
 
+
+/* INITIALIZE */
+
+loadGallery();
+
 </script>
 
 </body>
+
 </html>
