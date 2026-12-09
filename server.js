@@ -5,13 +5,15 @@ const cors = require("cors");
 const app = express();
 
 app.use(cors());
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "15mb" }));
 app.use(express.static(__dirname));
 
+// HOME
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
 
+// HEALTH CHECK
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
@@ -19,24 +21,22 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// AI GENERATION
+// AI IMAGE GENERATOR
 app.post("/api/generate", async (req, res) => {
-
     try {
-
         const { prompt, mode, ratio } = req.body;
 
-        if (!prompt || !mode) {
+        if (!prompt || !prompt.trim()) {
             return res.status(400).json({
                 success: false,
-                message: "Prompt and mode are required."
+                message: "Please enter an image prompt."
             });
         }
 
         if (mode !== "AI Image Generator") {
             return res.status(400).json({
                 success: false,
-                message: "Abhi AI Image Generator available hai. Baaki tools jald aayenge."
+                message: "Currently AI Image Generator is available. Other tools are coming soon."
             });
         }
 
@@ -45,7 +45,7 @@ app.post("/api/generate", async (req, res) => {
         if (!HF_TOKEN) {
             return res.status(500).json({
                 success: false,
-                message: "Hugging Face API token missing hai."
+                message: "Hugging Face token is missing in Render."
             });
         }
 
@@ -61,15 +61,21 @@ app.post("/api/generate", async (req, res) => {
             "4:3": [1024, 768]
         };
 
+        const selectedRatio = dimensions[ratio]
+            ? ratio
+            : "1:1";
+
         const [width, height] =
-            dimensions[ratio] || dimensions["1:1"];
+            dimensions[selectedRatio];
 
         const imageBlob = await client.textToImage({
+            provider: "auto",
             model: "black-forest-labs/FLUX.1-schnell",
-            inputs: prompt,
+            inputs: prompt.trim(),
             parameters: {
-                width,
-                height
+                width: width,
+                height: height,
+                num_inference_steps: 5
             }
         });
 
@@ -81,28 +87,26 @@ app.post("/api/generate", async (req, res) => {
             "data:image/png;base64," +
             buffer.toString("base64");
 
-        res.json({
+        return res.json({
             success: true,
             message: "AI Image Generated Successfully!",
             image: imageUrl,
             mode: mode,
-            ratio: ratio || "1:1"
+            ratio: selectedRatio
         });
 
     } catch (error) {
-
         console.error("AI Generation Error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: error.message ||
-                "AI image generation failed."
+                "Image generation failed. Please try again."
         });
-
     }
-
 });
 
+// 404
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -110,11 +114,13 @@ app.use((req, res) => {
     });
 });
 
+// SERVER START
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log("================================");
     console.log("AI STUDIO SERVER RUNNING");
+    console.log("Hugging Face Integration Ready");
     console.log("Port: " + PORT);
     console.log("================================");
 });
