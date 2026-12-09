@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "express": "^4.21.2",
-    "cors": "^2.8.5"
+    "cors": "^2.8.5",
+    "@huggingface/inference": "^4.0.0"
   }
 }
